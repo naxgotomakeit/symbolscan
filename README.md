@@ -1,5 +1,7 @@
 # SymbolScan
 
+[简体中文](README.zh-CN.md) · [中文版在线使用](https://naxgotomakeit.github.io/symbolscan/?lang=zh)
+
 [Open the app](https://naxgotomakeit.github.io/symbolscan/) · [Traffic & privacy](https://naxgotomakeit.github.io/symbolscan/stats.html)
 
 Find repeated symbols in PDF drawings without uploading the plans. The built-in sample generates two synthetic lighting plans and scans them for 14 ceiling lights (8 + 6).

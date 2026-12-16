@@ -4,7 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
-    <title>SymbolScan · Traffic and privacy</title>
+    <title data-zh="SymbolScan · 流量统计与隐私">
+      SymbolScan · Traffic and privacy
+    </title>
     <link rel="stylesheet" href="style.css" />
     <style>
       main {
@@ -28,46 +30,78 @@
     </style>
   </head>
   <body>
-    <header><a href="./">← SymbolScan</a></header>
+    <header>
+      <a data-local href="./">← SymbolScan</a><span class="grow"></span
+      ><button id="language" type="button">中文</button>
+    </header>
     <main>
-      <div class="intro"><h1>Traffic & privacy</h1></div>
-      <p>
+      <div class="intro">
+        <h1 data-zh="流量统计与隐私">Traffic & privacy</h1>
+      </div>
+      <p data-zh="公开网站的累计数据，刷新即可查看最新估算值。">
         All-time activity on the public website. Refresh to update these
         estimates.
       </p>
       <section>
-        <article>Page views<output id="web">…</output></article>
-        <article>Document scans<output id="scan">…</output></article>
-        <article>Export requests<output id="export">…</output></article>
+        <article>
+          <span data-zh="页面浏览量">Page views</span
+          ><output id="web">…</output>
+        </article>
+        <article>
+          <span data-zh="文档扫描次数">Document scans</span
+          ><output id="scan">…</output>
+        </article>
+        <article>
+          <span data-zh="导出请求次数">Export requests</span
+          ><output id="export">…</output>
+        </article>
       </section>
-      <h2>What counts?</h2>
-      <p>
+      <h2 data-zh="如何统计？">What counts?</h2>
+      <p
+        data-zh="主页每加载一次计一次浏览，刷新也计入。扫描次数只计算用户自己打开的 PDF 完成扫描的次数。导出次数统计这些文档的 PDF 和 CSV 下载请求。示例扫描和示例导出均不计入。此页只读取数据。"
+      >
         Each load of the main page counts once, including reloads. Scans count
         completed runs on your own PDFs. Exports count PDF and CSV download
         requests for those documents. Sample scans and sample exports are
         excluded. This page only reads the totals.
       </p>
-      <h2>What leaves my device?</h2>
+      <h2 data-zh="哪些信息会发送到外部？">What leaves my device?</h2>
       <p>
-        Your PDFs, templates, filenames and matches stay in browser memory.
-        GitHub Pages serves the app. The public site sends a fixed event name to
-        <a href="https://abacus.jasoncameron.dev/">Abacus</a>. Both services can
-        see standard request information such as IP address. We send no visitor
-        ID or document data. The app skips event reporting when Do Not Track or
-        Global Privacy Control is active.
+        <span
+          data-zh="PDF、模板、文件名和匹配结果只保留在浏览器内存中。网站由 GitHub Pages 托管，公开版向以下服务发送固定的事件名称"
+          >Your PDFs, templates, filenames and matches stay in browser memory.
+          GitHub Pages serves the app. The public site sends a fixed event name
+          to</span
+        >
+        <a href="https://abacus.jasoncameron.dev/">Abacus</a
+        ><span
+          data-zh="。两家服务都可看到 IP 地址等常规请求信息。应用不会发送访客标识或文档内容。浏览器启用“请勿跟踪”或“全球隐私控制”时，应用会跳过事件上报。"
+          >. Both services can see standard request information such as IP
+          address. We send no visitor ID or document data. The app skips event
+          reporting when Do Not Track or Global Privacy Control is active.</span
+        >
       </p>
-      <h2>Limitations</h2>
+      <h2 data-zh="统计局限">Limitations</h2>
       <p>
-        These public counters measure activity, not unique people. Blocked
-        requests can be missed and bots can inflate totals. An unavailable
-        counter does not affect document processing. For offline use, serve a
-        local copy from the
-        <a href="https://github.com/naxgotomakeit/symbolscan"
+        <span
+          data-zh="计数器统计的是操作次数，无法区分独立访客。请求被拦截会导致漏计，机器人访问可能造成虚高。统计服务不可用时仍可处理文档。如需离线使用，请下载并在本机运行"
+          >These public counters measure activity, not unique people. Blocked
+          requests can be missed and bots can inflate totals. An unavailable
+          counter does not affect document processing. For offline use, serve a
+          local copy from the</span
+        >
+        <a href="https://github.com/naxgotomakeit/symbolscan" data-zh="源码仓库"
           >source repository</a
         >.
       </p>
     </main>
-    <script>
+    <script type="module">
+      import { tr } from "./language.js";
+      document.addEventListener("localechange", () =>
+        document
+          .querySelectorAll("output[data-error]")
+          .forEach((o) => (o.textContent = tr("Unavailable", "暂不可用"))),
+      );
       for (const key of ["web", "scan", "export"]) {
         const output = document.getElementById(key);
         fetch("https://abacus.jasoncameron.dev/get/nax-symbolscan-v1/" + key, {
@@ -82,7 +116,10 @@
             return data.value;
           })
           .then((value) => (output.textContent = value.toLocaleString()))
-          .catch(() => (output.textContent = "Unavailable"));
+          .catch(() => {
+            output.dataset.error = "1";
+            output.textContent = tr("Unavailable", "暂不可用");
+          });
       }
     </script>
   </body>

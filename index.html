@@ -3,9 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>SymbolScan — Find and count symbols in PDF drawings</title>
+    <title data-zh="SymbolScan — PDF 图纸符号识别与计数">
+      SymbolScan — Find and count symbols in PDF drawings
+    </title>
     <meta
       name="description"
+      data-zh="在浏览器中框选 PDF 图纸上的符号，跨页查找并计数，复核后导出标注版 PDF 和 CSV。免费开源。"
       content="Select a symbol and scan PDF plans in your browser. Review matches, then download a marked PDF or CSV. Free and open source."
     />
     <meta name="referrer" content="no-referrer" />
@@ -26,31 +29,40 @@
         >SymbolScan</strong
       ><span class="grow"></span
       ><a href="https://github.com/naxgotomakeit/symbolscan">GitHub ↗</a
-      ><button id="demo">Try sample</button
-      ><button class="primary" id="open">↑　Open PDF</button
+      ><button id="language" type="button">中文</button
+      ><button id="demo" data-zh="体验示例">Try sample</button
+      ><button class="primary" id="open" data-zh="↑　打开 PDF">
+        ↑　Open PDF</button
       ><input id="file" type="file" accept=".pdf" hidden />
     </header>
     <main>
       <div class="intro">
         <div>
-          <h1>Count symbols in PDF plans</h1>
-          <p>
+          <h1 data-zh="识别并统计 PDF 图纸中的符号">
+            Count symbols in PDF plans
+          </h1>
+          <p
+            data-zh="框选一个符号，扫描所有页面。点击误识别的标记即可将它排除。"
+          >
             Draw a box around one symbol. Scan every page, then click any
             incorrect match to exclude it.
           </p>
         </div>
-        <small>●　Files stay on your device</small>
+        <small data-zh="●　文件仅在本机处理"
+          >●　Files stay on your device</small
+        >
       </div>
       <section>
         <article>
           <nav>
             <b id="filename" class="grow">Sample lighting plan</b
-            ><button id="prev" aria-label="Previous page">‹</button
+            ><button id="prev" aria-label="Previous page" data-zh="上一页">
+              ‹</button
             ><span id="page"></span
-            ><button id="next" aria-label="Next page">›</button
-            ><button id="minus" aria-label="Zoom out">−</button
+            ><button id="next" aria-label="Next page" data-zh="下一页">›</button
+            ><button id="minus" aria-label="Zoom out" data-zh="缩小">−</button
             ><button id="zoom">100%</button
-            ><button id="plus" aria-label="Zoom in">+</button>
+            ><button id="plus" aria-label="Zoom in" data-zh="放大">+</button>
           </nav>
           <div id="desk">
             <div id="paper">
@@ -58,40 +70,54 @@
             </div>
           </div>
           <div class="base">
-            <span id="state" role="status">Opening sample…</span
-            ><button id="undo" hidden>Restore excluded</button>
+            <span id="state" role="status" data-zh="正在打开示例…"
+              >Opening sample…</span
+            ><button id="undo" hidden data-zh="恢复已排除的匹配">
+              Restore excluded
+            </button>
           </div>
         </article>
         <aside>
           <div class="block">
             <div class="row">
-              <h2 class="grow">Templates</h2>
-              <button id="clear">Clear all</button>
+              <h2 class="grow" data-zh="符号模板">Templates</h2>
+              <button id="clear" data-zh="清空模板">Clear all</button>
             </div>
             <div id="list"></div>
-            <p>
+            <p
+              data-zh="在图纸上拖动框选符号即可添加模板。尽量贴近符号边缘，避开周围文字。"
+            >
               Drag on the drawing to add a symbol. Keep the box tight and avoid
               nearby text.
             </p>
             <label class="row" for="threshold"
-              >Minimum similarity <b id="value">78%</b></label
+              ><span data-zh="最低相似度">Minimum similarity</span>
+              <b id="value">78%</b></label
             ><input type="range" min="50" max="100" value="78" id="threshold" />
-            <button class="primary wide" id="scan">Scan all pages</button>
+            <button class="primary wide" id="scan" data-zh="扫描所有页面">
+              Scan all pages
+            </button>
           </div>
           <div class="block">
-            <h2>Results</h2>
+            <h2 data-zh="识别结果">Results</h2>
             <div id="total">—</div>
             <div id="counts"></div>
             <div class="row">
-              <button id="pdf">↓ Marked PDF</button
+              <button id="pdf" data-zh="↓ 标注版 PDF">↓ Marked PDF</button
               ><button id="csv">↓ CSV</button>
             </div>
           </div>
         </aside>
       </section>
       <footer>
-        Open source · MIT　 /　 <a href="stats.html">Traffic & privacy ↗</a>　
-        /　 Same-size, same-orientation symbols only. Verify counts before use.
+        <span data-zh="MIT 开源">Open source · MIT</span>　 /　
+        <a data-local href="stats.html" data-zh="流量统计与隐私 ↗"
+          >Traffic & privacy ↗</a
+        >　 /　
+        <span data-zh="仅匹配大小和方向一致的符号。使用前请核对数量。"
+          >Same-size, same-orientation symbols only. Verify counts before
+          use.</span
+        >
       </footer>
     </main>
     <script src="vendor/pdf-lib.min.js"></script>

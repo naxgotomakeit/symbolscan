@@ -308,3 +308,29 @@ body.busy section {
     font-size: 24px;
   }
 }
+:lang(zh-CN) h1,
+:lang(zh-CN) h2,
+:lang(zh-CN) #total {
+  letter-spacing: normal;
+}
+html[lang="zh-CN"] .intro small {
+  white-space: nowrap;
+}
+header a[data-local] {
+  display: inline;
+}
+#language {
+  color: #2256da;
+}
+@media (max-width: 520px) {
+  header strong {
+    flex: 1 0 58%;
+  }
+  header .grow {
+    display: none;
+  }
+  header #demo,
+  header #open {
+    flex: 1;
+  }
+}
