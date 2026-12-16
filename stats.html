@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>SymbolScan · Traffic and privacy</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      main {
+        max-width: 900px;
+      }
+      section {
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        margin: 32px 0;
+      }
+      article {
+        padding: 24px;
+      }
+      output {
+        display: block;
+        font-size: 32px;
+        font-weight: 700;
+      }
+      h2 {
+        margin-top: 25px;
+      }
+    </style>
+  </head>
+  <body>
+    <header><a href="./">← SymbolScan</a></header>
+    <main>
+      <div class="intro"><h1>Traffic & privacy</h1></div>
+      <p>
+        All-time activity on the public website. Refresh to update these
+        estimates.
+      </p>
+      <section>
+        <article>Page views<output id="web">…</output></article>
+        <article>Document scans<output id="scan">…</output></article>
+        <article>Export requests<output id="export">…</output></article>
+      </section>
+      <h2>What counts?</h2>
+      <p>
+        Each load of the main page counts once, including reloads. Scans count
+        completed runs on your own PDFs. Exports count PDF and CSV download
+        requests for those documents. Sample scans and sample exports are
+        excluded. This page only reads the totals.
+      </p>
+      <h2>What leaves my device?</h2>
+      <p>
+        Your PDFs, templates, filenames and matches stay in browser memory.
+        GitHub Pages serves the app. The public site sends a fixed event name to
+        <a href="https://abacus.jasoncameron.dev/">Abacus</a>. Both services can
+        see standard request information such as IP address. We send no visitor
+        ID or document data. The app skips event reporting when Do Not Track or
+        Global Privacy Control is active.
+      </p>
+      <h2>Limitations</h2>
+      <p>
+        These public counters measure activity, not unique people. Blocked
+        requests can be missed and bots can inflate totals. An unavailable
+        counter does not affect document processing. For offline use, serve a
+        local copy from the
+        <a href="https://github.com/naxgotomakeit/symbolscan"
+          >source repository</a
+        >.
+      </p>
+    </main>
+    <script>
+      for (const key of ["web", "scan", "export"]) {
+        const output = document.getElementById(key);
+        fetch("https://abacus.jasoncameron.dev/get/nax-symbolscan-v1/" + key, {
+          credentials: "omit",
+          cache: "no-store",
+        })
+          .then(async (r) => {
+            if (r.status === 404) return 0;
+            if (!r.ok) throw Error();
+            const data = await r.json();
+            if (!Number.isFinite(data.value)) throw Error();
+            return data.value;
+          })
+          .then((value) => (output.textContent = value.toLocaleString()))
+          .catch(() => (output.textContent = "Unavailable"));
+      }
+    </script>
+  </body>
+</html>

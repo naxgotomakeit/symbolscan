@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SymbolScan — Find and count symbols in PDF drawings</title>
+    <meta
+      name="description"
+      content="Select a symbol and scan PDF plans in your browser. Review matches, then download a marked PDF or CSV. Free and open source."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg
+          viewBox="0 0 32 32"
+          width="32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.6"
+        >
+          <path d="M2 11V3h9m10 0h9v8m0 10v8h-9m-10 0H2v-8" />
+          <circle cx="16" cy="16" r="7" /></svg
+        >SymbolScan</strong
+      ><span class="grow"></span
+      ><a href="https://github.com/naxgotomakeit/symbolscan">GitHub ↗</a
+      ><button id="demo">Try sample</button
+      ><button class="primary" id="open">↑　Open PDF</button
+      ><input id="file" type="file" accept=".pdf" hidden />
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>Count symbols in PDF plans</h1>
+          <p>
+            Draw a box around one symbol. Scan every page, then click any
+            incorrect match to exclude it.
+          </p>
+        </div>
+        <small>●　Files stay on your device</small>
+      </div>
+      <section>
+        <article>
+          <nav>
+            <b id="filename" class="grow">Sample lighting plan</b
+            ><button id="prev" aria-label="Previous page">‹</button
+            ><span id="page"></span
+            ><button id="next" aria-label="Next page">›</button
+            ><button id="minus" aria-label="Zoom out">−</button
+            ><button id="zoom">100%</button
+            ><button id="plus" aria-label="Zoom in">+</button>
+          </nav>
+          <div id="desk">
+            <div id="paper">
+              <canvas id="plan"></canvas><canvas id="overlay"></canvas>
+            </div>
+          </div>
+          <div class="base">
+            <span id="state" role="status">Opening sample…</span
+            ><button id="undo" hidden>Restore excluded</button>
+          </div>
+        </article>
+        <aside>
+          <div class="block">
+            <div class="row">
+              <h2 class="grow">Templates</h2>
+              <button id="clear">Clear all</button>
+            </div>
+            <div id="list"></div>
+            <p>
+              Drag on the drawing to add a symbol. Keep the box tight and avoid
+              nearby text.
+            </p>
+            <label class="row" for="threshold"
+              >Minimum similarity <b id="value">78%</b></label
+            ><input type="range" min="50" max="100" value="78" id="threshold" />
+            <button class="primary wide" id="scan">Scan all pages</button>
+          </div>
+          <div class="block">
+            <h2>Results</h2>
+            <div id="total">—</div>
+            <div id="counts"></div>
+            <div class="row">
+              <button id="pdf">↓ Marked PDF</button
+              ><button id="csv">↓ CSV</button>
+            </div>
+          </div>
+        </aside>
+      </section>
+      <footer>
+        Open source · MIT　 /　 <a href="stats.html">Traffic & privacy ↗</a>　
+        /　 Same-size, same-orientation symbols only. Verify counts before use.
+      </footer>
+    </main>
+    <script src="vendor/pdf-lib.min.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
